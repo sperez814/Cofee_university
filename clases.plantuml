@@ -51,6 +51,10 @@ class Notificacion {
 Usuario <|-- Estudiantes
 usuario <|-- AdministradorCafeteria
 Menu "1"--> "*" Item
+Estudiantes "1" --> "*"pedido
+pedido "1" --> "*"Item
+pedido --> Notificacion
+
 
 
 @enduml
