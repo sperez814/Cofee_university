@@ -1,0 +1,56 @@
+@startuml clasescoffeshop
+
+class Usuario {
+    -id: int
+    -nombre: string
+    -correoCorporativo: string
+    +iniciarSesion():boolean
+}
+
+class Estudiantes {
++ realizarPedido (menu: Menu, items: List<Item>, metodoPago: String): pedido
+}
+
+class AdministradorCafeteria{
+    + gestionarMenu():void
+    + articularizarTiempoEntrega(pedido:pedido,tiempo: int):void
+}
+
+class Menu{
+    - id:int
+    - fecha: Data
+    - items: List<Item>
+    + mostrar(): void
+}
+
+class Item {
+    - id: int
+    - nombre: String
+    - precio: double
+    - cantidad: int
+    + getPrecio(): double
+}
+
+class Pedido {
+    - id: int
+    - fechaHora: Date
+    - estado: string
+    - tiempoEstimado: int
+    + confirmar(): void
+    + entregar(): void
+    + cancelar(): void
+}
+
+class Notificacion {
+    - id: int
+    - mensaje: string
+    - fechaEnvio: Date
+    + enviar(usuario: Usuario): void
+}
+
+Usuario <|-- Estudiantes
+usuario <|-- AdministradorCafeteria
+Menu "1"--> "*" Item
+
+
+@enduml
